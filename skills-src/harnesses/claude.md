@@ -1,3 +1,7 @@
+For role assignments with enforced boundaries, use the installed `harness-roles` skill and the selected role Tool. For review, call `describe_handoff_role` with the provider, bind the discovered resources, and call `review_candidate` with full base and head Git IDs. Pass the committed files that cover the review objective. Keep the selected provider, model, and credentials.
+
+Bind restricted Claude provider settings under `harness.native_settings.claude.settings_file`. The bounded reviewer provides Read, Glob, and Grep. The SDK examples below show general handoffs.
+
 Read [history and continuation](references/history-and-continuation.md) before discovery or execution. The user's request selects the workspace, task, and whether to inspect, send, continue, or create a session.
 
 Contract source: https://code.claude.com/docs/en/agent-sdk/overview
@@ -38,8 +42,6 @@ async for message in query(
 ```
 
 Capture the returned session ID from initialization or result envelopes. Resume or fork only with that exact ID. Use `continue`/`continue_conversation` only for a single-conversation application that has already selected the most recent session; it is not an explicit-resume substitute. Use SDK session listing and message retrieval for passive inspection. For languages without a first-party SDK, use the pinned CLI fallback below.
-
-## CLI recipes
 
 ## CLI recipes
 

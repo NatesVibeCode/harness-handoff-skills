@@ -1,3 +1,7 @@
+For role assignments with enforced boundaries, use the installed `harness-roles` skill and the selected role Tool. For review, call `describe_handoff_role` with the provider, bind the discovered resources, and call `review_candidate` with full base and head Git IDs. Pass the committed files that cover the review objective. Keep the selected provider, model, and credentials.
+
+The read-only OpenCode lane requires an absolute `harness.state_directory`. If native inference fails, use the returned provider diagnostic to report the blocker.
+
 ## SDK route
 
 Contract source: https://docs.opencode.ai/docs/sdk

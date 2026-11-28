@@ -9,6 +9,10 @@ description: Hand off work to an existing OpenCode session, or prepare a portabl
 
 For a new handoff, spawn the requested number of independent caller-owned OpenCode executions directly through the contract-authorized SDK or CLI route. Each lane gets its own prompt, owned session/server/process handle, and result. A per-lane owned SDK server is that lane's execution handle, not a shared backend. Do not use a lane manager, leader, coordinator, relay, shared server, shared backend, background task manager, or parent agent to fan out or run the lanes. Existing-session continuation is allowed only when the operator explicitly asks to continue that exact session.
 
+For role assignments with enforced boundaries, use the installed `harness-roles` skill and the selected role Tool. For review, call `describe_handoff_role` with the provider, bind the discovered resources, and call `review_candidate` with full base and head Git IDs. Pass the committed files that cover the review objective. Keep the selected provider, model, and credentials.
+
+The read-only OpenCode lane requires an absolute `harness.state_directory`. If native inference fails, use the returned provider diagnostic to report the blocker.
+
 ## SDK route
 
 Contract source: https://docs.opencode.ai/docs/sdk
